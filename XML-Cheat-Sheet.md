@@ -50,8 +50,8 @@ It supports the following attributes (\* means required):
     <attribute name="first_name" type="String" />
     <attribute name="last_name" type="String" />
     <attribute name="email" type="String" regex="[a-z0-9._+-]{1,20}@[a-z0-9]{3,15}\.[a-z]{2,4}" />
-    <attribute name="password" type="String" minLength="8" />
-    <attribute name="signup_date" type="Date" default="raw:DATE()" />
+    <attribute name="password" type="String" min-length="8" />
+    <attribute name="signup_date" type="Date" default="DATE()" />
   </attributes>
 </entity>
 ```
