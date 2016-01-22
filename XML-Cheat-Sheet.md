@@ -31,7 +31,7 @@ It supports the following attributes (\* means required):
 
 - *`name`: The attribute name, like `id`, `first_name`...
 - *`type`: The attribute type, one of `Boolean`, `Date`, `DateTime`, `Decimal(p,s)`, `Integer`, `String`
-- `maxLength` (default is none): For Strings only, specifies the maximum number of characters allowed
+- `max-length` (default is none): For Strings only, specifies the maximum number of characters allowed
 - `nullable` (default is false): Whether this attribute's value can be set to `null` or not
 - `primary-key` (default is false): Whether the attribute is an auto-incrementing integer or not
 - `default` (default is none): The attribute's default value. Some important points here:
