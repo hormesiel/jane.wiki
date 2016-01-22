@@ -38,7 +38,7 @@ It supports the following attributes (\* means required):
   * `"null"` is treated as `null` and not as a string value no matter the attribute's type
   * `"false"` and `"true"` are treated casted to booleans if the attribute's type is `Boolean`
   * if the value starts with `raw:`, then the value will be outputed as-is in the generated SQL code, useful for columns whose default value is a SQL function (e.g. `raw:DATE()`)
-- `regex`: A regex that the attribute's value should imperatively match. This value is also used when generating ready-to-insert dummy data for your database (e.g. if the regex is an email, all values generated for this column in every `insert into` statement will be an email address)
+- `regex`: A regex that the attribute's value should imperatively match. This value is also used when generating ready-to-insert dummy data for your database (e.g. if the regex is an email, all values generated for this column in every `insert into` statement will be email addresses)
 
 ### Example
 
