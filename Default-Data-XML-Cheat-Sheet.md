@@ -43,6 +43,8 @@ $ jane mysql --from tests/example2/ --data --db-name MyDatabaseName --user root
 ```
 
 ```sql
+USE MyDatabaseName;
+
 INSERT INTO Products (name, price, description, stock, category) VALUES (
   "Cheap Laptop", /* name */
   499.99, /* price */
