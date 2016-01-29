@@ -1,6 +1,6 @@
-For each XML file you'll write (each one typically representing a SQL table or a data object model), you must ensure that its content follows some guidelines, or you won't pass the last and most interesting step: code generation.
+For each XML entity file you'll write (each one typically representing a SQL table or a data model element), you must ensure that its content follows some guidelines, or you won't pass the last and most interesting step: code generation.
 
-This document is like a reminder. It contains everything you **can** write in your XML files. I'll do my best to keep it regularly updated based on latest changes.
+This document is like a reminder. It contains everything you **can** write in your XML entities files. I'll do my best to keep it regularly updated based on latest changes.
 
 **Note:** Examples below are taken from [example2](https://github.com/flawyte/jane/tree/master/tests/example2).
 
