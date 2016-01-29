@@ -6,7 +6,7 @@ This document is like a reminder. It contains everything you **can** write in yo
 
 ## Entity node
 
-`entity` is the root node of every Jane-compliant XML file. An entity is defined by `attribute`s and `reference`s, see below.
+`entity` is the root node of every Jane-compliant XML entity file. Each XML entity file has only one `entity` node. An entity is defined by `attributes` and `references`, see below.
 
 It supports the following attributes (\* means required):
 
