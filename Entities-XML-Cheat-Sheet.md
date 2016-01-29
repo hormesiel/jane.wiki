@@ -2,7 +2,9 @@ For each XML file you'll write (each one typically representing a SQL table or a
 
 This document is like a reminder. It contains everything you **can** write in your XML files. I'll do my best to keep it regularly updated based on latest changes.
 
-## 'Entity' node
+**Note:** Examples below are taken from [example2](https://github.com/flawyte/jane/tree/master/tests/example2).
+
+## Entity node
 
 `entity` is the root node of every Jane-compliant XML file. An entity is defined by `attribute`s and `reference`s, see below.
 
@@ -19,11 +21,11 @@ It supports the following attributes (\* means required):
 </entity>
 ```
 
-## 'Attributes' node
+## Attributes node
 
 `attributes` is only a "wrapper" node for multiple `attribute` nodes. See below.
 
-## 'Attribute' node
+## Attribute node
 
 `attribute` is the first kind of node that is used to describe data within an entity.
 
@@ -31,6 +33,7 @@ It supports the following attributes (\* means required):
 
 - *`name`: The attribute name, like `id`, `first_name`...
 - *`type`: The attribute type, one of `Boolean`, `Date`, `DateTime`, `Decimal(p,s)`, `Integer`, `String`
+- `genre` (default is none): For `String` typed attributes only. Specifies the genre of the attribute, one of: `address`, `city`, `country_code`, `country`, `email`, `first_name`, `last_name`, `md5`, `paragraph`, `postal_code`, `phone`, `sha1` or `word`. If genre is set, randomly generated data will match the specified genre. If no genre is specified and the attribute's name is a genre, its `genre` value is automatically set to the related genre. If `regex` is specified, this attribute won't be used and instead, regex's value will be used for checks and data generation.
 - `max-length` (default is none): Specifies the maximum number of characters allowed
 - `min-length` (default is none): Specifies the minimum number of characters required
 - `nullable` (default is false): Whether this attribute's value can be set to `null` or not
@@ -49,26 +52,27 @@ It supports the following attributes (\* means required):
     <attribute name="id" type="Integer" primary-key="true" />
     <attribute name="first_name" type="String" />
     <attribute name="last_name" type="String" />
-    <attribute name="email" type="String" regex="[a-z0-9._+-]{1,20}@[a-z0-9]{3,15}\.[a-z]{2,4}" />
-    <attribute name="password" type="String" min-length="8" />
-    <attribute name="signup_date" type="Date" default="DATE()" />
+    <attribute name="email" type="String" unique="true" regex="[a-z0-9._+-]{1,20}@[a-z0-9]{3,15}\.[a-z]{2,4}" />
+    <attribute name="password" type="String" genre="sha1" min-length="8" />
+    <attribute name="signup_datetime" type="DateTime" default="DATETIME()" />
   </attributes>
 </entity>
 ```
 
-## 'References' node
+## References node
 
 `references` is only a "wrapper" node for multiple `reference` nodes. See below.
 
-## 'Reference' node
+## Reference node
 
 `reference` is the second kind of node that is used to describe data within an entity. References are similar to foreign keys in SQL.
 
 It supports the following attributes (\* means required):
 
-- *`entity`: The referenced entity's name (not in its plural form)
+- *`entity`: The referenced entity's name (in its singular form)
 - *`attribute`: The referenced entity's column (e.g. `id_xxx` most of the time)
 - *`as`: An alias, typically the attribute name in the referring entity that will refer to the target entity's attribute (e.g. `user_id`, `parent`...)
+- `nullable` (default is false): Whether this reference's value can be set to `null` or not
 
 ```xml
 <entity name="Order" plural="Orders">
@@ -79,7 +83,3 @@ It supports the following attributes (\* means required):
   </references>
 </entity>
 ```
-
-### Full-filled example
-
-Examples above are taken from [example2](https://github.com/flawyte/jane/tree/master/tests/example2).
